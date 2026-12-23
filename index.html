@@ -4,9 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BerryLeads · lead CRM</title>
+<meta name="description" content="A calmer, more rewarding way for SDR teams to build pipeline. Organize target companies as Huts, work leads as Seeds, and celebrate every demo booked.">
 <link rel="icon" type="image/svg+xml" href="berryleads-icon.svg?v=1">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="landing.css">
+<script>
+(() => {
+  const query = new URLSearchParams(location.search);
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (!['signin','invite','type','code','error','token_hash'].some(key => query.has(key) || hash.has(key)) && !hash.has('access_token')) {
+    document.documentElement.classList.add('bl-public');
+  }
+})();
+</script>
+<script defer src="landing.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-sync.js?v=20261123-campaign-scope-views"></script>
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("hanami_theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <style>
@@ -156,11 +168,56 @@ svg.wilt{transform:rotate(-9deg);transform-origin:50% 100%;filter:saturate(.3);o
 </style>
 </head>
 <body>
+<div id="bl-site">
+  <div class="bl-hero">
+    <header>
+      <a class="bl-logo" href="./"><img src="berryleads-icon.svg" width="38" height="38" alt="">BerryLeads</a>
+      <nav aria-label="Product"><a href="#preview">World garden</a><a href="#workflow">How it works</a><a href="#questions">FAQ</a></nav>
+      <a class="bl-login" href="?signin">Sign in <span>↗</span></a>
+    </header>
+    <div class="bl-copy">
+      <h1>Grow your <em>pipeline.</em></h1>
+      <p>Every lead is a seed. Each call or email helps it grow. Watch your pipeline bloom on a 3D world map, from first touch to booked demo.</p>
+      <a class="bl-action" href="#preview">Grow a sample lead <span>↓</span></a>
+    </div>
+  </div>
+  <section id="preview" aria-label="Interactive product preview">
+    <div class="bl-bar"><strong><img src="berryleads-icon.svg" width="26" height="26" alt="">BerryLeads</strong><span>Interactive preview</span><b>JD</b></div>
+    <div class="bl-panel">
+      <div class="bl-tabs" role="group" aria-label="Preview views">
+        <button aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="5" ry="10"/><path d="M2 12h20"/></svg>Garden</button>
+        <button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</button>
+        <button aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21v-2a8 6 0 0 1 16 0v2M17 4q6 4 0 8m2 3q4 1 3 6"/></svg>Leads</button>
+        <button aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Follow-ups</button>
+      </div>
+      <div class="bl-screen" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="workflow">
+    <h2>Read your pipeline <em>like a garden.</em></h2>
+    <div class="bl-steps">
+      <article><b>01 / Plant</b><h3>One Hut, many seeds</h3><p>A Hut is a company. Add three people at that company and you plant three seeds. Each grows at its own pace as you log calls, emails and messages.</p></article>
+      <article><b>02 / Water</b><h3>Spot a missed follow-up</h3><p>With each touch, a sprout grows into a sapling, then buds and blossoms. After three quiet days a water drop appears. After seven, the plant wilts. Log a new touch to revive it.</p></article>
+      <article><b>03 / Harvest</b><h3>Find your next market</h3><p>On the 3D map, recent activity keeps land green. Select a country to check local calling hours and see who needs attention. Fruit marks booked demos. Gold marks handoffs.</p></article>
+    </div>
+  </section>
+  <section id="questions">
+    <h2>Questions?</h2>
+    <div>
+      <details><summary>How do I join a workspace?</summary><p>Ask the workspace owner for an invitation. Open the link in your email to set up access. Already a member? <a href="?signin">Sign in here</a>.</p></details>
+      <details><summary>Can I keep leads private?</summary><p>Yes. You can keep individual leads private or share them with teammates who have access to the campaign.</p></details>
+      <details><summary>Can I try BerryLeads without an account?</summary><p>Choose a country and grow a lead in the <a href="#preview">interactive preview</a>. It uses fictional contacts. Your team’s workspace requires an invitation.</p></details>
+    </div>
+  </section>
+  <footer><a class="bl-logo" href="./"><img src="berryleads-icon.svg" width="32" height="32" alt="">BerryLeads</a><a href="?signin">Sign in ↗</a></footer>
+</div>
+
 <div id="petals" aria-hidden="true"></div>
 
 <!-- Login / Sign-up / Multi-User Screen -->
 <div id="authPage" class="auth-wrap">
   <div class="auth-card">
+    <a class="bl-return" href="./">← BerryLeads home</a>
     <div style="text-align:center;margin-bottom:18px">
       <h1 style="font-size:24px;font-weight:700;margin:0 0 4px;color:var(--ink)">BerryLeads</h1>
       <p class="meta" style="margin:0;font-size:13px">Campaigns, collaborators &amp; leads in one place</p>
@@ -1225,7 +1282,17 @@ setTheme(document.documentElement.getAttribute('data-theme')||'dark');
 /* petals */
 (()=>{let h='';for(let i=0;i<7;i++)h+='<i class="petal" style="left:'+(i*15+Math.random()*8)+'%;animation-duration:'+(22+Math.random()*16)+'s;animation-delay:-'+(Math.random()*30)+'s;transform:scale('+(.7+Math.random()*.7)+')"></i>';$('petals').innerHTML=h})();
 
-render();init();
+render();
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.supabase || !window.HanamiSupabase) {
+    const alert = $('authAlert');
+    alert.textContent = 'Sign-in could not load. Check your connection and reload the page.';
+    alert.style.display = 'block';
+    $('btnSignInSubmit').disabled = true;
+    return;
+  }
+  init();
+});
 setInterval(()=>{if(tab==='huts'&&(hadd||hopen))return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'))return;render()},60000);
 </script>
 </body>
