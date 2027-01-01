@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 170">
+ <defs>
+  <radialGradient id="fruit" cx=".28" cy=".2" r=".8">
+   <stop stop-color="#ffb7a7"/><stop offset=".43" stop-color="#ff5c73"/><stop offset=".84" stop-color="#eb2362"/><stop offset="1" stop-color="#ae154f"/>
+  </radialGradient>
+  <linearGradient id="leaf" x2=".7" y2="1">
+   <stop stop-color="#abef94"/><stop offset=".5" stop-color="#39c599"/><stop offset="1" stop-color="#007c73"/>
+  </linearGradient>
+  <g id="sprig">
+   <path fill="url(#leaf)" d="M0 0Q-13-54 67-64Q71-3 0 0"/>
+   <path fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" d="M0 0Q21-35 53-52M22-28l3-18M22-28l19-2"/>
+  </g>
+  <g id="berry">
+   <path fill="url(#fruit)" d="M0-38C-90-49-41 58 0 58S90-49 0-38"/>
+   <path stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" fill="none" d="M-38-6q1-11 10-15"/>
+   <path stroke="#ffebac" stroke-width="4" stroke-linecap="round" d="M-26-6v2m18-7v2m18-2v2m18 2v2M-34 8v2m16 0v2M0 7v2m17 1v2m16-3v2M-22 24v2m14-2v2m16-2v2m14-3v2M0 40v2"/>
+   <path fill="url(#leaf)" d="M0-37q-18-24-43-7l24 7-17 13q19 3 32-6l6 14 7-14q13 8 30 4L22-38l18-8Q20-56 5-39Q2-53 13-61l-7-3Q-5-54 0-37"/>
+  </g>
+  <path id="glint" fill="#fff" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/>
+ </defs>
+ <circle cx="207" cy="108" r="98" fill="#fff" opacity=".36"/>
+ <ellipse cx="190" cy="108" rx="143" ry="60" transform="rotate(-14 190 108)" fill="none" stroke="white" opacity=".75"/>
+ <use href="#sprig" transform="translate(161 159) scale(-1.4 1.4)"/>
+ <use href="#sprig" transform="translate(223 154) rotate(-15) scale(1.6)"/>
+ <use href="#sprig" transform="translate(248 162) rotate(25) scale(1.4)"/>
+ <use href="#berry" transform="translate(237 111) rotate(24) scale(.78)"/>
+ <use href="#berry" transform="translate(160 95) rotate(-17) scale(1.12)"/>
+ <use href="#sprig" transform="translate(212 186) rotate(-10) scale(.84)"/>
+ <use href="#sprig" transform="translate(93 183) scale(-1 1) rotate(24)"/>
+ <use href="#glint" x="83" y="53"/><use href="#glint" x="259" y="32"/><use href="#glint" x="39" y="115"/>
+</svg>
