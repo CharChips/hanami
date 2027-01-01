@@ -20,7 +20,7 @@
 <script defer src="landing.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-sync.js?v=20261123-campaign-scope-views"></script>
-<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("hanami_theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("hanami_theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <style>
 :root,:root[data-theme="dark"]{--bg:#1a1a1b;--side:#161617;--card:#232325;--ink:#ececf0;--mute:#8d8d97;--line:#2d2d30;--pink:#8b86f0;--pinkd:#a8a4ff;--pinkl:rgba(139,134,240,.14);--leaf:#5fcf9a;--leafl:rgba(95,207,154,.14);--warn:#e5b45c;--warnl:rgba(229,180,92,.14);--lav:#8b86f0;--sky:#6aa8ff;--red:#ef7a85;--redl:rgba(239,122,133,.14);--fruit:#ffb08a;--field:#1e1e20;color-scheme:dark}
 :root[data-theme="light"]{--bg:#f5f6fa;--side:#ffffff;--card:#ffffff;--ink:#1f2330;--mute:#777d91;--line:#e5e7ee;--pink:#6f69e8;--pinkd:#5a53d6;--pinkl:rgba(111,105,232,.1);--leaf:#17a66d;--leafl:rgba(23,166,109,.12);--warn:#c58516;--warnl:rgba(197,133,22,.13);--lav:#6f69e8;--sky:#2d7ff9;--red:#e0475a;--redl:rgba(224,71,90,.1);--fruit:#ff9e73;--field:#f3f4f8;color-scheme:light}
@@ -166,6 +166,7 @@ svg.wilt{transform:rotate(-9deg);transform-origin:50% 100%;filter:saturate(.3);o
 .role-guest{background:var(--field);color:var(--mute);border:1px solid var(--line)}
 
 </style>
+<link rel="stylesheet" href="berry-glass.css">
 </head>
 <body>
 <div id="bl-site">
@@ -385,26 +386,26 @@ svg.wilt{transform:rotate(-9deg);transform-origin:50% 100%;filter:saturate(.3);o
 <div class="main">
   <div class="topbar">
     <button class="ib" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <div class="wsp"><span class="av2">H</span><span id="wsname">My garden</span><span id="userRoleBadge" class="role-badge role-owner" style="display:none;margin-left:8px">Owner</span></div>
-    <div class="gs"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="gs" placeholder="Search leads and companies" autocomplete="off"><kbd>⌘K</kbd><div id="gsr"></div></div>
+    <div class="wsp"><span id="wsname">My garden</span><span id="userRoleBadge" class="role-badge role-owner" style="display:none;margin-left:8px">Owner</span></div>
+    <div class="gs"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="gs" aria-label="Search leads and companies" placeholder="Search leads and companies" autocomplete="off"><kbd>⌘K</kbd><div id="gsr"></div></div>
     <div class="tr">
       <span class="clk"><b id="clk"></b> <span id="hrs"></span></span>
       <button class="btn" id="addBtn">+ Add lead</button>
-      <button class="btn2" id="inviteBtn" style="display:inline-flex;align-items:center;gap:6px" title="Manage team access and invitations">
+      <button class="btn2" id="inviteBtn" aria-label="Manage team" style="display:inline-flex;align-items:center;gap:6px" title="Manage team access and invitations">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
         <span>Team</span>
       </button>
-      <button class="btn2" id="clue">✦ <span>I’m feeling clueless</span></button>
+      <button class="btn2" id="clue" aria-label="I’m feeling clueless">✦ <span>I’m feeling clueless</span></button>
       <button class="ib" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="bb" id="bellb" style="display:none"></span></button>
       <button class="ib" id="supabaseBtn" title="Supabase Cloud Sync" aria-label="Supabase Cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></button>
       <button class="ib" id="themeb" aria-label="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
       <button class="sm" id="logoutBtn" title="Log out" style="display:none;font-size:12px;padding:6px 12px;border-radius:8px">Log out</button>
-      <button class="avt" id="avt" title="Account profile &amp; roles" style="border:none;cursor:pointer">H</button>
+      <button class="avt" id="avt" title="Account profile &amp; roles" style="border:none;cursor:pointer">B</button>
     </div>
   </div>
   <div class="nbar" id="nbar" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span>Enable desktop notifications to get nudges while BerryLeads is open.</span><span class="nbx"><button class="btn" id="nbOn">Enable</button><button class="sm" id="nbOff">Dismiss</button></span></div>
   <div class="content">
-<div class="pt"><span>BerryLeads ·</span> <b id="ptt">Dashboard</b></div>
+<div class="pt"><b id="ptt">Dashboard</b></div>
 <div id="addForm" class="card">
   <div class="grid">
     <div style="grid-column:1/-1"><label>LinkedIn link (paste it, I’ll find the name)</label><input id="f-link" placeholder="https://linkedin.com/in/…"></div>
@@ -611,9 +612,14 @@ function today(){
  const nxt=over[0]||sp.find(l=>rank(l)<2)||nodate[0]||sp[0];
  const tap=C.filter(c=>FOCUS.includes(c[2])&&cstat(c[1],c[2]).s==='prime').map(c=>c[0]);
  let h='';
- if(!leads.length)return hutStrip()+'<div class="banner"><h2>Your garden is empty</h2>Add the first profile you find. Even a bare LinkedIn link is enough, I’ll keep it from getting lost.</div>';
- h+='<div class="banner"><h2>'+(n?n+' lead'+(n>1?'s':'')+' waiting on you':'All caught up 🌸')+'</h2><div class="meta">'+(over.length?over.length+' overdue · ':'')+(sp.length?sp.length+' spotted but never contacted · ':'')+(nodate.length?nodate.length+' with no next step · ':'')+(later.length?later.length+' due later today':'')+'</div></div>';
- h+='<div class="meta" style="margin-bottom:12px">'+(tap.length?'Best countries to tap right now: <b style="color:var(--ink)">'+tap.slice(0,12).join(', ')+(tap.length>12?' +'+(tap.length-12)+' more':'')+'</b>':'No country is in its best window this minute. See “Where to call”.')+'</div>';
+ const heading=!leads.length?'Plant your first seed':n?n+' lead'+(n===1?'':'s')+' waiting on you':'All caught up';
+ const hint=!leads.length?'Add a lead to start your garden. A LinkedIn profile link is enough.':
+   tap.length?'Best calling windows now · '+tap.slice(0,5).join(', ')+(tap.length>5?' and '+(tap.length-5)+' more':''):
+   'Check “Where to call” for the next calling window.';
+ h+='<section class="garden-summary"><div class="garden-date">'+now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:IST})+'</div><h2>'+heading+'</h2><div class="meta">'+e(hint)+'</div></section>';
+ if(!leads.length)return h+hutStrip();
+ const counts=[['Overdue',over.length],['New seeds',sp.length],['No next step',nodate.length],['Later today',later.length]];
+ h+='<dl class="queue-counts">'+counts.map(([label,count])=>'<div><dt>'+label+'</dt><dd>'+count+'</dd></div>').join('')+'</dl>';
  h+=hutStrip();
  if(nxt)h+='<div class="lbl">Do this next</div>'+card(nxt,true);
  const sec=(t,a)=>{a=a.filter(l=>l!==nxt);return a.length?'<div class="lbl">'+t+'</div>'+a.map(l=>card(l)).join(''):''};
@@ -1252,7 +1258,7 @@ function renderNav(){
  set('nb-orchard',act.filter(l=>Math.floor((now-lastT(l))/864e5)>=3).length);
  const n=nagN(),b=$('bellb');b.textContent=n>99?'99+':n;b.style.display=n?'':'none';
  $('ptt').textContent=PTT[tab]||'';
- const nm=game.nick||(profs[myId]&&profs[myId].name)||'';$('avt').textContent=nm?ini(nm):'H';if(nm)$('wsname').textContent=nm+'’s garden'}
+ const nm=game.nick||(profs[myId]&&profs[myId].name)||'';$('avt').textContent=nm?ini(nm):'B';if(nm)$('wsname').textContent=nm+'’s garden'}
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('hanami_theme',t)}catch(x){}$('themeb').innerHTML=t==='dark'?SUNP:MOONP;if(W3&&W3.ready)worldReset()}
 function worldReset(){if(!W3)return;try{cancelAnimationFrame(W3.raf)}catch(x){}W3.ready=false;try{W3.ren.dispose();W3.ren.domElement.remove()}catch(x){}$('wlabels').innerHTML='';WORLD.c.forEach(r=>{delete r.mesh});const was=tab==='world';W3=null;wSig='';if(was)worldShow()}
 function gsRender(q){const r=$('gsr');q=q.trim().toLowerCase();if(!q){r.classList.remove('on');return}
@@ -1277,7 +1283,7 @@ document.addEventListener('click',ev=>{
   else{tab='huts';hfilt='all';render();const c=document.querySelector('[data-hid="'+id+'"]');if(c)c.scrollIntoView({block:'center'})}}});
 setInterval(()=>{try{if(!window.Notification||Notification.permission!=='granted')return;const m=lmin(IST,new Date());if(m<600||m>=1080)return;const n=nagN();if(!n)return;const k=+localStorage.getItem('hanami_ln')||0;if(Date.now()-k<3*36e5)return;localStorage.setItem('hanami_ln',Date.now());new Notification('BerryLeads',{body:n+' lead'+(n>1?'s are':' is')+' waiting on you'})}catch(x){}},6e4);
 try{if(window.Notification&&Notification.permission==='default'&&!localStorage.getItem('hanami_nb'))$('nbar').style.display='flex'}catch(x){}
-setTheme(document.documentElement.getAttribute('data-theme')||'dark');
+setTheme(document.documentElement.getAttribute('data-theme')||'light');
 
 /* petals */
 (()=>{let h='';for(let i=0;i<7;i++)h+='<i class="petal" style="left:'+(i*15+Math.random()*8)+'%;animation-duration:'+(22+Math.random()*16)+'s;animation-delay:-'+(Math.random()*30)+'s;transform:scale('+(.7+Math.random()*.7)+')"></i>';$('petals').innerHTML=h})();
